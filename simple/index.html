@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff8f2">
   <meta name="robots" content="noindex">
   <title>Kota Murayama | Economics</title>
   <meta name="description" content="Kota Murayama, Department of Economics, The Chinese University of Hong Kong. Research on mergers, economic networks and public information.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff" href="sans-regular.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="serif-semibold.woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=emerald">
 </head>
 <body id="about">
   <a href="#research" class="skip">Skip to working papers</a>
@@ -34,7 +35,7 @@
     </header>
     <main>
       <div class="intro">
-        <p>I am a microeconomic theorist working on industrial organization and networks.</p>
+        <p>I work on microeconomic theory and network economics.</p>
         <div class="contact">
           <a href="https://drive.google.com/file/d/1a982jXUlgNC16bKEinivJL0S3QUqcUBm/view" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)">CV</a>
           <a href="https://scholar.google.co.jp/citations?user=GpjmexkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
@@ -63,6 +64,7 @@
             </div>
           </details>
           <div id="history" hidden>
+            <button type="button" id="both-drafts" aria-expanded="false" aria-controls="abstract-march abstract-september">Read both earlier abstracts</button>
             <div>
               <h4><a href="https://www.computer-services.e.u-tokyo.ac.jp/wp/event/kota-murayama-cuhk-microeconomic-theory-workshop/" target="_blank" rel="noopener noreferrer">Microeconomic Theory Workshop</a></h4>
               <p>The University of Tokyo · April 14, 2026</p>
@@ -90,7 +92,6 @@
                 </div>
               </details>
             </div>
-            <a href="https://kotamurayama.weebly.com/merger-analysis-march-2026.html" target="_blank" rel="noopener noreferrer">Read both earlier abstracts</a>
           </div>
         </article>
         <article id="information">
@@ -140,7 +141,8 @@
         <article>
           <h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0048733315000207" target="_blank" rel="noopener noreferrer">Management of Science, Serendipity, and Research Performance: Evidence from a Survey of Scientists in Japan and the U.S.</a></h3>
           <p class="note"><em>Research Policy</em><br>44(4), 862–873 (2015)</p>
-          <p class="description">with Makoto Nirei and Hiroshi Shimizu</p>
+          <p class="coauthors">with Makoto Nirei and Hiroshi Shimizu</p>
+          <p class="description">When lead scientists also managed their projects, teams were more likely to pursue unexpected findings linked to higher-quality papers. In larger projects, teams that split these roles tended to publish more papers.</p>
           <div class="links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0048733315000207" target="_blank" rel="noopener noreferrer" aria-label="Journal article on the management of science">Journal article</a></div>
           <details class="abstract">
             <summary>Abstract</summary>
@@ -213,10 +215,25 @@
       return {button, show};
     }
 
+    const archive = document.getElementById('history');
+    const draftControls = [];
+    const bothDrafts = document.getElementById('both-drafts');
+
+    function syncDrafts() {
+      const allOpen = draftControls.every(item => item.button.getAttribute('aria-expanded') === 'true');
+      bothDrafts.setAttribute('aria-expanded', String(allOpen));
+      bothDrafts.textContent = allOpen ? 'Hide both earlier abstracts' : 'Read both earlier abstracts';
+    }
+
     for (const details of document.querySelectorAll('details.abstract')) {
       const row = details.previousElementSibling;
       const panel = details.querySelector('.abstract-text');
-      const {button} = disclosure(panel, 'Abstract');
+      const control = disclosure(panel, 'Abstract');
+      const {button} = control;
+      if (archive.contains(details)) {
+        draftControls.push(control);
+        button.addEventListener('click', syncDrafts);
+      }
       const description = row.closest('#history') ? row.querySelector('a') : row.closest('article').querySelector('h3');
       description.id = panel.id + '-title';
       button.setAttribute('aria-describedby', description.id);
@@ -224,8 +241,13 @@
       details.replaceWith(panel);
     }
 
+    bothDrafts.addEventListener('click', () => {
+      const open = bothDrafts.getAttribute('aria-expanded') !== 'true';
+      for (const item of draftControls) item.show(open);
+      syncDrafts();
+    });
+
     // With JavaScript off, the version link goes to the public archive.
-    const archive = document.getElementById('history');
     const fallback = document.getElementById('versions');
     const {button: reveal, show: showHistory} = disclosure(archive, fallback.textContent);
     fallback.replaceWith(reveal);

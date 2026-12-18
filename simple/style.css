@@ -3,13 +3,14 @@
 @font-face{font-family:KMText;src:url(sans-semibold.woff) format('woff');font-style:normal;font-weight:600 800;font-display:swap}
 @font-face{font-family:KMHead;src:url(serif-semibold.woff) format('woff');font-style:normal;font-weight:600 800;font-display:swap}
 :root {
-  --ink: #1b2631;
-  --text: #29343f;
-  --soft: #485866;
-  --blue: #1a5480;
-  --border: #d3dce2;
-  --subtle: #e3e8ec;
-  --tint: #f5f8fa;
+  --ink: #172d25;
+  --text: #283833;
+  --soft: #495f55;
+  --accent: #00734a;
+  --heading: #075b3d;
+  --border: #c9dfd2;
+  --subtle: #dfeae3;
+  --tint: #eff8f2;
   --serif: KMHead, Georgia, "Times New Roman", serif;
   --top: clamp(2.75rem, 4.4vw, 4rem);
 }
@@ -17,13 +18,13 @@
 html { scroll-padding-top:2.25rem }
 body { margin:0; font:1.0625rem/1.56 KMText, "Segoe UI", sans-serif; background:white; color:var(--text); overflow-wrap:break-word }
 h1,h2,h3,h4,p { margin:0; text-wrap:pretty }
-h1,h2 { color:var(--ink); font:650 1.67rem/1.23 var(--serif); letter-spacing:-.022em }
+h1,h2 { color:var(--heading); font:650 1.67rem/1.23 var(--serif); letter-spacing:-.022em }
 h3 { font-size:1.24rem; font-weight:650; line-height:1.31; color:var(--ink); letter-spacing:-.009em }
 h4,strong { font-weight:650 }
-a,button { color:var(--blue); text-decoration:none; text-decoration-thickness:1px; text-underline-offset:.18em }
+a,button { color:var(--accent); text-decoration:none; text-decoration-thickness:1px; text-underline-offset:.18em }
 button { font:inherit; border:none; background:none; cursor:pointer; padding:0 }
-a:hover,button:hover { color:#0f3e65; text-decoration:underline }
-:focus-visible { outline:3px solid #af541b; outline-offset:4px; border-radius:2px }
+a:hover,button:hover { color:#004d32; text-decoration:underline }
+:focus-visible { outline:3px solid #008250; outline-offset:4px; border-radius:2px }
 .skip { background:white; position:fixed; top:-10rem; left:.75rem; padding:.6rem 1rem; z-index:10 }
 .skip:focus { top:.75rem }
 .page { display:grid; grid-template-columns:18.5rem minmax(0,1fr); max-width:74rem; margin:auto; min-height:100vh }
@@ -35,47 +36,49 @@ h1 { font-size:1.825rem; margin-left:-.035em }
 .position { margin-top:.6rem; color:var(--soft) }
 .univ { margin-top:.48rem; font-weight:650; max-width:13rem }
 .univ a,h3 a { color:inherit }
-.univ a:hover,h3 a:hover { color:var(--blue) }
+.univ a:hover,h3 a:hover { color:var(--accent) }
 nav { border-top:1px solid var(--border); margin-top:1.65rem; padding-top:.82rem }
 nav a { display:block; padding:.41rem 0; color:var(--text); line-height:1.55 }
-nav a[aria-current] { color:var(--blue); font-weight:650 }
+nav a[aria-current] { color:var(--accent); font-weight:650 }
 main { min-width:0; padding:var(--top) clamp(2.25rem,4.25vw,3.5rem) 3rem }
 .intro p { font-size:1.185rem; line-height:1.63; max-width:42rem }
 .contact,.links { display:flex; align-items:center; flex-wrap:wrap; column-gap:1.22rem; font-weight:650 }
 .email { display:none }
 .contact { margin-top:.8rem; column-gap:0 }
 .contact a,.links a,.links button { min-height:2.125rem; display:inline-flex; align-items:center }
-.contact a + a::before { content:""; border-radius:50%; width:3px; height:3px; margin:0 .84rem; background:#77838d; flex:none }
+.contact a + a::before { content:""; border-radius:50%; width:3px; height:3px; margin:0 .84rem; background:#69a189; flex:none }
 section { margin-top:2.55rem }
 .intro + section { margin-top:2.45rem }
-h2 { padding-bottom:.7rem; border-bottom:1px solid var(--border) }
-article { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) 11rem; column-gap:2.25rem; padding:1.45rem 0 1.12rem }
+h2 { padding-bottom:.7rem; border-bottom:1px solid #acd3bd }
+article { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) 13.75rem; column-gap:1.65rem; padding:1.45rem 0 1.12rem }
 article + article { border-top:1px solid var(--subtle) }
 article > * { grid-column:1 }
 .note { grid-area:1/2/4/3; padding-top:.1rem; font-size:.98rem; line-height:1.46; color:var(--soft) }
 .note strong { color:var(--ink) }
-.note em { color:#274f6b }
+.note em { color:#286045; display:inline-block; max-width:100%; vertical-align:top; text-wrap:balance }
+.coauthors { color:var(--soft); font-size:1rem; margin-top:.22rem }
 .description { margin-top:.42rem; line-height:1.5 }
 .links { margin-top:.42rem; font-size:1.006rem }
-.links button::after { content:""; width:.45em; height:.45em; margin:0 .15rem .2em .46rem; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
-.links button[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:-.18em }
+.links button::after, #both-drafts::after { content:""; width:.45em; height:.45em; margin:0 .15rem .2em .46rem; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
+.links button[aria-expanded=true]::after, #both-drafts[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:-.18em }
 .supplementary { display:inline-flex; flex-wrap:wrap; align-items:center; column-gap:inherit }
 details.abstract { grid-column:1/-1 }
-details.abstract summary { width:fit-content; padding-block:.45rem; font-weight:650; color:var(--blue); cursor:pointer }
+details.abstract summary { width:fit-content; padding-block:.45rem; font-weight:650; color:var(--accent); cursor:pointer }
 .abstract-text {
   grid-column:1/-1;
   margin:.66rem 0 .75rem;
   max-width:44rem;
   padding:.1rem 0 .1rem 1.12rem;
-  border-left:2px solid #aabfce;
+  border-left:2px solid #72b99b;
   font-size:1.0625rem;
   line-height:1.6;
 }
 .abstract-text p + p { margin-top:.85em }
 .links button[aria-expanded=true] { color:var(--ink) }
-#history { grid-column:1/-1; margin:.75rem 0 .6rem; padding:.1rem 1rem .2rem 1.2rem; border-left:2px solid #aabfce; font-size:1rem }
-#history > div { margin-bottom:1.1rem }
-#history a { font-weight:650; text-decoration:underline; text-decoration-color:#9fb7cd }
+#history { grid-column:1/-1; margin:.75rem 0 .6rem; padding:.1rem 1rem .2rem 1.2rem; border-left:2px solid #72b99b; font-size:1rem }
+#both-drafts { display:inline-flex; align-items:center; min-height:2.65rem; font-weight:650; margin:0 0 .55rem }
+#history > div + div { margin-top:1.25rem; border-top:1px solid var(--subtle); padding-top:1.1rem }
+#history a { font-weight:650; text-decoration:underline; text-decoration-color:#84bfa1 }
 #history > div > p { color:var(--soft) }
 #history .links { margin-top:.1rem }
 #history .abstract-text { padding:0; border:none; font-size:1rem; margin-top:.35rem }
@@ -99,16 +102,16 @@ footer a { font-weight:650; padding-block:.6rem }
   h1 { font-size:1.68rem }
   .identity img { max-width:12.2rem }
   main { padding-inline:3.7vw }
-  article { grid-template-columns:minmax(0,1fr) 9.5rem; column-gap:1.5rem }
 }
 @media (max-width:1000px) {
   article { display:block }
   .note { margin-top:.22rem; padding:0 }
-  .note br { display:none }
-  .note strong + br + em::before { content:" · "; font-style:normal }
-  .note em + br { display:revert }
   .note strong { color:var(--soft) }
   .intro p { font-size:1.12rem }
+}
+@media (min-width:431px) and (max-width:1000px) {
+  .note strong + br { display:none }
+  .note strong + br + em::before { content:" · "; font-style:normal }
 }
 @media (max-width:800px) {
   :root { --gutter:clamp(1.2rem,5vw,2.6rem) }
@@ -122,7 +125,7 @@ footer a { font-weight:650; padding-block:.6rem }
   .position { margin-top:.32rem }
   .univ { margin-top:.22rem; max-width:none }
   nav { display:flex; align-items:center; flex-wrap:wrap; gap:0 1.4rem; padding:0; margin-top:1.28rem; font-size:1rem }
-  nav a { display:flex; align-items:center; min-height:2.9rem; font-weight:650; color:var(--blue) }
+  nav a { display:flex; align-items:center; min-height:2.9rem; font-weight:650; color:var(--accent) }
   nav a:first-child { display:none }
   main { padding:1.45rem var(--gutter) 2rem }
   .intro p { font-size:1.08rem; line-height:1.53 }
@@ -164,7 +167,7 @@ footer a { font-weight:650; padding-block:.6rem }
   .profile,.side,main { padding:0; margin:0; border:none; background:white }
   .side { position:static }
   .address { display:inline }
-  .email, .identity img,nav,footer,.links button { display:none }
+  .email, .identity img,nav,footer,.links button,#both-drafts { display:none }
   .intro { margin-top:1rem }
   article { break-inside:avoid }
   h2 { break-after:avoid }
