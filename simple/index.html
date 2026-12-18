@@ -1,16 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="pine">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eff8f2">
+  <meta name="theme-color" content="#12372f">
   <meta name="robots" content="noindex">
   <title>Kota Murayama | Economics</title>
   <meta name="description" content="Kota Murayama, Department of Economics, The Chinese University of Hong Kong. Research on mergers, economic networks and public information.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff" href="sans-regular.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="serif-semibold.woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=emerald">
+  <script>
+    // Apply a preview color before the first paint. Plain URLs use the default CSS.
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const compare = params.has('colors');
+      const theme = params.get(compare ? 'colors' : 'theme');
+      if (['petrol', 'cobalt', 'wine', 'previous'].includes(theme)) {
+        document.documentElement.dataset.theme = theme;
+      }
+      if (compare) import('./colors.js');
+      else if (theme) {
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelector('meta[name="theme-color"]').content =
+            getComputedStyle(document.querySelector('.profile')).backgroundColor;
+        }, {once:true});
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=pine1">
 </head>
 <body id="about">
   <a href="#research" class="skip">Skip to working papers</a>
