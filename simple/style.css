@@ -59,10 +59,26 @@ article > * { grid-column:1 }
 .links { margin-top:.42rem; font-size:1.006rem }
 .links button::after { content:""; width:.45em; height:.45em; margin:0 .15rem .2em .46rem; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
 .links button[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:-.18em }
+.supplementary { display:inline-flex; flex-wrap:wrap; align-items:center; column-gap:inherit }
+details.abstract { grid-column:1/-1 }
+details.abstract summary { width:fit-content; padding-block:.45rem; font-weight:650; color:var(--blue); cursor:pointer }
+.abstract-text {
+  grid-column:1/-1;
+  margin:.66rem 0 .75rem;
+  max-width:44rem;
+  padding:.1rem 0 .1rem 1.12rem;
+  border-left:2px solid #aabfce;
+  font-size:1.0625rem;
+  line-height:1.6;
+}
+.abstract-text p + p { margin-top:.85em }
+.links button[aria-expanded=true] { color:var(--ink) }
 #history { grid-column:1/-1; margin:.75rem 0 .6rem; padding:.1rem 1rem .2rem 1.2rem; border-left:2px solid #aabfce; font-size:1rem }
-#history div { margin-bottom:1.1rem }
+#history > div { margin-bottom:1.1rem }
 #history a { font-weight:650; text-decoration:underline; text-decoration-color:#9fb7cd }
-#history p { color:var(--soft) }
+#history > div > p { color:var(--soft) }
+#history .links { margin-top:.1rem }
+#history .abstract-text { padding:0; border:none; font-size:1rem; margin-top:.35rem }
 #history a:hover { text-decoration-color:currentColor }
 #teaching .school { margin:1rem 0 .25rem; color:var(--soft) }
 #teaching article { padding:1rem 0 .9rem }
@@ -119,6 +135,8 @@ footer a { font-weight:650; padding-block:.6rem }
   .links { gap:0 1.1rem; margin-top:.34rem }
   .links a,.links button,.contact a { min-height:2.6rem }
   .description { margin-top:.46rem }
+  .abstract-text { padding-left:.9rem; font-size:1.025rem; margin-top:.48rem }
+  #history { padding-inline:.9rem 0 }
 }
 @media (max-width:480px) {
   h1 { font-size:clamp(1.36rem,6.65vw,1.69rem) }
@@ -138,6 +156,7 @@ footer a { font-weight:650; padding-block:.6rem }
   nav,.links { font-size:.97rem }
   .contact a + a::before { margin-inline:.68rem }
   .links { font-size:.94rem }
+  #history .links { column-gap:1rem }
   .intro p { font-size:1.06rem }
 }
 @media print {
