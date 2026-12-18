@@ -1,8 +1,8 @@
 // The picker runs only on an explicit comparison URL.
 const palettes = [
+  {id:'cobalt', name:'群青', swatch:'#435c90'},
   {id:'pine', name:'深緑', swatch:'#12372f'},
   {id:'petrol', name:'青緑', swatch:'#006b70'},
-  {id:'cobalt', name:'群青', swatch:'#2d4cc7'},
   {id:'wine', name:'ワイン', swatch:'#912d48'},
   {id:'previous', name:'前回', swatch:'#00734a'}
 ];

@@ -3,19 +3,22 @@
 @font-face{font-family:KMText;src:url(sans-semibold.woff) format('woff');font-style:normal;font-weight:600 800;font-display:swap}
 @font-face{font-family:KMHead;src:url(serif-semibold.woff) format('woff');font-style:normal;font-weight:600 800;font-display:swap}
 :root {
-  --ink: #1d2825;
-  --text: #303c38;
-  --soft: #4e5f59;
-  --heading: #152d27;
-  --accent: #006950;
-  --hover: #104536;
-  --border: #d8dfdb;
-  --subtle: #e3e8e4;
-  --tint: #12372f;
-  --dot: #7c998c;
-  --rule: #c8d4cc;
-  --journal: #435b51;
-  --marker: #75a694;
+  --ink: #171b27;
+  --text: #2d3442;
+  --soft: #535e70;
+  --heading: #12182a;
+  --accent: #435c90;
+  --hover: #314da0;
+  --border: #dce0ec;
+  --subtle: #e5e8f0;
+  --tint: #f6f7fb;
+  --dot: #8d99b7;
+  --rule: #cfd6e8;
+  --journal: #404f73;
+  --marker: #a6b5e3;
+  --row-bg: rgb(48 66 95 / 4%);
+  --row-active: rgb(69 99 197 / 6%);
+  --inset: clamp(.7rem, 2.7vw, 1.12rem);
   --serif: KMHead, Georgia, "Times New Roman", serif;
   --top: clamp(2.75rem, 4.4vw, 4rem);
 }
@@ -30,6 +33,21 @@
   }
 }
 /* Alternatives for the optional color preview. */
+:root[data-theme="pine"] {
+  --ink: #1d2825;
+  --text: #303c38;
+  --soft: #4e5f59;
+  --heading: #152d27;
+  --accent: #006950;
+  --hover: #104536;
+  --border: #d8dfdb;
+  --subtle: #e3e8e4;
+  --tint: #12372f;
+  --dot: #7c998c;
+  --rule: #c8d4cc;
+  --journal: #435b51;
+  --marker: #75a694;
+}
 :root[data-theme="petrol"] {
   --ink: #18232b;
   --text: #303a42;
@@ -44,21 +62,6 @@
   --rule: #c9d3d8;
   --journal: #415564;
   --marker: #7caeb0;
-}
-:root[data-theme="cobalt"] {
-  --ink: #171b27;
-  --text: #2d3442;
-  --soft: #535e70;
-  --heading: #12182a;
-  --accent: #2d4cc7;
-  --hover: #172d96;
-  --border: #dce0ec;
-  --subtle: #e5e8f0;
-  --tint: #f3f5fc;
-  --dot: #8d99b7;
-  --rule: #cfd6e8;
-  --journal: #404f73;
-  --marker: #91a5ed;
 }
 :root[data-theme="wine"] {
   --ink: #292326;
@@ -118,16 +121,29 @@ nav a { display:block; padding:.41rem 0; color:var(--text); line-height:1.55 }
 nav a[aria-current] { color:var(--accent); font-weight:650 }
 main { min-width:0; padding:var(--top) clamp(2.25rem,4.25vw,3.5rem) 3rem }
 .intro p { font-size:1.185rem; line-height:1.63; max-width:42rem }
-.contact,.links { display:flex; align-items:center; flex-wrap:wrap; column-gap:1.22rem; font-weight:650 }
+.contact,.links { display:flex; align-items:center; flex-wrap:wrap; column-gap:1.22rem; font-weight:400 }
 .email { display:none }
-.contact { margin-top:.8rem; column-gap:0 }
+.contact { margin-top:.8rem; column-gap:0; font-size:1.01rem }
 .contact a,.links a,.links button { min-height:2.125rem; display:inline-flex; align-items:center }
 .contact a + a::before { content:""; border-radius:50%; width:3px; height:3px; margin:0 .84rem; background:var(--dot); flex:none }
 section { margin-top:2.55rem }
 .intro + section { margin-top:2.45rem }
-h2 { padding-bottom:.7rem; border-bottom:1px solid var(--rule) }
-article { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) 13.75rem; column-gap:1.65rem; padding:1.45rem 0 1.12rem }
-article + article { border-top:1px solid var(--subtle) }
+article {
+  display:grid;
+  align-items:start;
+  grid-template-columns:minmax(0,1fr) 13.75rem;
+  column-gap:1.65rem;
+  margin-inline:calc(-1 * var(--inset));
+  padding:1.15rem var(--inset) .84rem;
+  background-color:var(--row-bg);
+  border-radius:7px;
+}
+h2 + article,.school + article { margin-top:.9rem }
+article + article { margin-top:.74rem }
+article:focus-within { background-color:var(--row-active) }
+@media (hover:hover) and (pointer:fine) {
+  article:hover { background-color:var(--row-active) }
+}
 article > * { grid-column:1 }
 .note { grid-area:1/2/4/3; padding-top:.1rem; font-size:.98rem; line-height:1.46; color:var(--soft) }
 .note strong { color:var(--ink) }
@@ -135,36 +151,27 @@ article > * { grid-column:1 }
 .coauthors { color:var(--soft); font-size:1rem; margin-top:.22rem }
 .description { margin-top:.42rem; line-height:1.5 }
 .links { margin-top:.42rem; font-size:1.006rem }
-.links button::after, #both-drafts::after { content:""; width:.45em; height:.45em; margin:0 .15rem .2em .46rem; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
-.links button[aria-expanded=true]::after, #both-drafts[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:-.18em }
-.supplementary { display:inline-flex; flex-wrap:wrap; align-items:center; column-gap:inherit }
-details.abstract { grid-column:1/-1 }
-details.abstract summary { width:fit-content; padding-block:.45rem; font-weight:650; color:var(--accent); cursor:pointer }
-.abstract-text {
-  grid-column:1/-1;
-  margin:.66rem 0 .75rem;
-  max-width:44rem;
-  padding:.1rem 0 .1rem 1.12rem;
-  border-left:2px solid var(--marker);
-  font-size:1.0625rem;
-  line-height:1.6;
-}
-.abstract-text p + p { margin-top:.85em }
+.links button::after { content:""; width:.45em; height:.45em; margin:0 .15rem .2em .46rem; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
+.links button[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:-.18em }
 .links button[aria-expanded=true] { color:var(--ink) }
 #history { grid-column:1/-1; margin:.75rem 0 .6rem; padding:.1rem 1rem .2rem 1.2rem; border-left:2px solid var(--marker); font-size:1rem }
-#both-drafts { display:inline-flex; align-items:center; min-height:2.65rem; font-weight:650; margin:0 0 .55rem }
 #history > div + div { margin-top:1.25rem; border-top:1px solid var(--subtle); padding-top:1.1rem }
-#history a { font-weight:650; text-decoration:underline; text-decoration-color:var(--marker) }
+#history a { text-decoration:underline; text-decoration-color:var(--marker) }
 #history > div > p { color:var(--soft) }
 #history .links { margin-top:.1rem }
-#history .abstract-text { padding:0; border:none; font-size:1rem; margin-top:.35rem }
 #history a:hover { text-decoration-color:currentColor }
 #teaching .school { margin:1rem 0 .25rem; color:var(--soft) }
-#teaching article { padding:1rem 0 .9rem }
+#teaching article { padding-block:.9rem .65rem }
 #teaching .description { margin-top:.24rem }
 #teaching .links { margin-top:.1rem }
 footer { margin-top:1.5rem; border-top:1px solid var(--border); padding-top:1.3rem; font-size:1rem; text-align:right }
-footer a { font-weight:650; padding-block:.6rem }
+footer a { padding-block:.6rem }
+.contact a,.links a,.links button,footer a {
+  text-decoration-line:underline;
+  text-decoration-color:rgb(74 94 140 / 26%);
+  text-underline-offset:.21em;
+}
+a:hover,button:hover,a:focus-visible,button:focus-visible { text-decoration-color:currentColor }
 @media (min-width: 801px) and (max-height: 735px) {
   :root { --top:2rem }
   .identity img { width:min(12rem,22vh); margin-bottom:1rem }
@@ -201,20 +208,19 @@ footer a { font-weight:650; padding-block:.6rem }
   .position { margin-top:.32rem }
   .univ { margin-top:.22rem; max-width:none }
   nav { display:flex; align-items:center; flex-wrap:wrap; gap:0 1.4rem; padding:0; margin-top:1.28rem; font-size:1rem }
-  nav a { display:flex; align-items:center; min-height:2.9rem; font-weight:650; color:var(--accent) }
+  nav a { display:flex; align-items:center; min-height:2.9rem; font-weight:400; color:var(--accent) }
   nav a:first-child { display:none }
   main { padding:1.45rem var(--gutter) 2rem }
   .intro p { font-size:1.08rem; line-height:1.53 }
   .contact { margin-top:.45rem; font-size:1rem }
   .contact a + a::before { margin-inline:.59rem }
   section,.intro + section { margin-top:1.6rem }
-  h2 { font-size:1.52rem; padding-bottom:.5rem }
+  h2 { font-size:1.52rem }
   h3 { font-size:1.185rem }
-  article { padding:1.2rem 0 .82rem }
+  article { padding-block:.95rem .55rem }
   .links { gap:0 1.1rem; margin-top:.34rem }
   .links a,.links button,.contact a { min-height:2.6rem }
   .description { margin-top:.46rem }
-  .abstract-text { padding-left:.9rem; font-size:1.025rem; margin-top:.48rem }
   #history { padding-inline:.9rem 0 }
 }
 @media (max-width:480px) {
@@ -235,7 +241,6 @@ footer a { font-weight:650; padding-block:.6rem }
   nav,.links { font-size:.97rem }
   .contact a + a::before { margin-inline:.68rem }
   .links { font-size:.94rem }
-  #history .links { column-gap:1rem }
   .intro p { font-size:1.06rem }
 }
 @media print {
@@ -243,8 +248,9 @@ footer a { font-weight:650; padding-block:.6rem }
   .profile,.side,main { padding:0; margin:0; border:none; background:white }
   .side { position:static }
   .address { display:inline }
-  .email, .identity img,nav,footer,.links button,#both-drafts { display:none }
+  .email, .identity img,nav,footer,.links button { display:none }
   .intro { margin-top:1rem }
-  article { break-inside:avoid }
+  article { break-inside:avoid; margin-inline:0; padding-inline:0; background:none }
+  article + article { margin-top:0; border-top:1px solid var(--rule) }
   h2 { break-after:avoid }
 }
