@@ -1,5 +1,6 @@
 /* Source Sans 3 and Source Serif 4. Licenses are in simple/License-*.txt. */
 @font-face { font-family:Text; src:url("simple/sans-regular.woff") format("woff"); font-weight:400; font-display:swap }
+@font-face { font-family:Text; src:url("simple/sans-medium.woff") format("woff"); font-weight:550; font-display:swap }
 @font-face { font-family:Text; src:url("simple/sans-semibold.woff") format("woff"); font-weight:600 800; font-display:swap }
 @font-face { font-family:Display; src:url("simple/serif-regular.woff") format("woff"); font-weight:400; font-display:swap }
 @font-face { font-family:Display; src:url("simple/serif-semibold.woff") format("woff"); font-weight:600 800; font-display:swap }
@@ -24,7 +25,7 @@ html { scroll-padding-top:2rem }
 body { margin:0; font:1.075rem/1.55 Text,"Segoe UI",sans-serif; color:var(--body); background:var(--paper); overflow-wrap:break-word }
 h1,h2,h3,h4,p { margin:0; text-wrap:pretty }
 h1,h2,h3,h4 { color:var(--ink); font-weight:600 }
-h1,h2 { font-family:var(--serif); line-height:1.21; letter-spacing:-.025em }
+h1 { font-family:var(--serif); line-height:1.21; letter-spacing:-.025em }
 a,button { color:var(--link); text-decoration:none; text-underline-offset:.22em; text-decoration-thickness:1px }
 button { background:none; cursor:pointer; border:0; padding:0; font:inherit }
 a:hover,button:hover { color:var(--hover); text-decoration:underline }
@@ -79,7 +80,10 @@ main { min-width:0 }
 .links a:hover,.links button:hover,footer a:hover { text-decoration-color:currentColor }
 section { margin-top:2.3rem }
 .intro + section { margin-top:2.15rem }
-h2 { display:flex; align-items:center; gap:1.15rem; font-size:1.73rem }
+h2 {
+  display:flex; align-items:center; gap:1.15rem;
+  font-size:1.73rem; font-weight:550; line-height:1.21; letter-spacing:-.017em;
+}
 h2::after { content:""; flex:auto; height:1px; background:linear-gradient(to right,#cad4e3, #e7ebf1) }
 article { position:relative; padding:1.32rem 0 1.04rem; isolation:isolate }
 article + article { border-top:1px solid var(--faint) }
