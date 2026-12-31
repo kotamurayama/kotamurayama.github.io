@@ -7,8 +7,10 @@
 - [Working papers and publications](https://kotamurayama.github.io/#research)
 - [A Network Approach to Merger Analysis](https://kotamurayama.github.io/papers/network-merger.html): Substitution, complementarity and the propagation of merger effects.
 - [Optimal Transparency in Graphon Games](https://kotamurayama.github.io/papers/optimal-transparency.html): Optimal transparency in a graphon beauty contest. Optimal targeting parallels the key-player problem of Ballester et al. (2006).
+- [Network Heterogeneity and Value of Information](https://kotamurayama.github.io/papers/network-heterogeneity.html): How network structure affects the individual and aggregate welfare effects of public information.
 
 ## Version history
 
 - [Optimal Transparency in Graphon Games — earlier titles and results](https://kotamurayama.github.io/papers/optimal-transparency.html#version-history): An earlier version appeared as “Social Value of Information in Networked Economies” in Chapter 2 of Murayama’s 2020 PhD dissertation. Earlier titles include “Social Value of Public Information in Large Network Games” and “Social Value of Public Information in Graphon Games”.
 - [A Network Approach to Merger Analysis — earlier drafts](https://kotamurayama.github.io/papers/network-merger.html#version-history): The March 2026 draft studied Cournot competition. The September 2026 draft took Bertrand competition as its baseline.
+- [Network Heterogeneity and Value of Information — earlier drafts and arXiv versions](https://kotamurayama.github.io/papers/network-heterogeneity.html#version-history): The paper develops the welfare analysis in Chapter 2 of Murayama’s 2020 dissertation. An earlier version circulated as “Heterogeneous Welfare Effects of Public Information.” The first arXiv submission was on June 21, 2025.

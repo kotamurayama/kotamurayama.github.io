@@ -458,7 +458,7 @@ p {
   margin: 0;
 }
 
-#graphon .paper-links {
+:is(#graphon, #information) .paper-links {
   flex-direction: column;
   align-items: flex-end;
   justify-content: flex-start;
@@ -466,11 +466,11 @@ p {
   font-size: 0.98rem;
 }
 
-#graphon .paper-links a {
+:is(#graphon, #information) .paper-links a {
   align-self: auto;
 }
 
-#graphon .paper-links button {
+:is(#graphon, #information) .paper-links button {
   padding: 0;
   border: 0;
   background: none;
@@ -508,7 +508,7 @@ p {
 }
 
 @media (max-width: 840px) {
-  #graphon .paper-links {
+  :is(#graphon, #information) .paper-links {
     flex-flow: row wrap;
     align-items: center;
     gap: 0.5rem 1.2rem;
