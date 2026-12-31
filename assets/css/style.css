@@ -458,7 +458,54 @@ p {
   margin: 0;
 }
 
+#graphon .paper-links {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  font-size: 0.98rem;
+}
+
+#graphon .paper-links a {
+  align-self: auto;
+}
+
+#graphon .paper-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.version-history {
+  grid-column: 1 / -1;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-line);
+}
+
+.version-history h4 {
+  margin: 0;
+}
+
+.version-history p {
+  margin-top: 0;
+}
+
+.version-history > div + div {
+  margin-top: 0.85rem;
+}
+
 @media (max-width: 840px) {
+  #graphon .paper-links {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0.5rem 1.2rem;
+  }
   .header-inner {
     align-items: flex-start;
     flex-direction: column;
