@@ -1,0 +1,14 @@
+# Kota Murayama
+
+> Research in microeconomic theory and network economics at The Chinese University of Hong Kong. The paper pages below include abstracts, citations and dated records of earlier versions.
+
+## Research
+
+- [Working papers and publications](https://kotamurayama.github.io/#research)
+- [A Network Approach to Merger Analysis](https://kotamurayama.github.io/papers/network-merger.html): Substitution, complementarity and the propagation of merger effects.
+- [Optimal Transparency in Graphon Games](https://kotamurayama.github.io/papers/optimal-transparency.html): Optimal information disclosure, network beauty contests and the key-player problem.
+
+## Version history
+
+- [Optimal Transparency in Graphon Games — earlier titles and results](https://kotamurayama.github.io/papers/optimal-transparency.html#version-history): An earlier version appeared as “Social Value of Information in Networked Economies” in Chapter 2 of Murayama’s 2020 PhD dissertation. Earlier titles include “Social Value of Public Information in Large Network Games” and “Social Value of Public Information in Graphon Games”.
+- [A Network Approach to Merger Analysis — earlier drafts](https://kotamurayama.github.io/papers/network-merger.html#version-history): The March 2026 draft studied Cournot competition. The September 2026 draft took Bertrand competition as its baseline.
