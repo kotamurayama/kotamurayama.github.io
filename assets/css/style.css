@@ -496,6 +496,13 @@ p {
   margin-top: 0;
 }
 
+.version-history .links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.2rem;
+  margin-top: 0.2rem;
+}
+
 .version-history > div + div {
   margin-top: 0.85rem;
 }
