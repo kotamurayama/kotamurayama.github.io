@@ -6,7 +6,7 @@
 
 - [Working papers and publications](https://kotamurayama.github.io/#research)
 - [A Network Approach to Merger Analysis](https://kotamurayama.github.io/papers/network-merger.html): Substitution, complementarity and the propagation of merger effects.
-- [Optimal Transparency in Graphon Games](https://kotamurayama.github.io/papers/optimal-transparency.html): Optimal information disclosure, network beauty contests and the key-player problem.
+- [Optimal Transparency in Graphon Games](https://kotamurayama.github.io/papers/optimal-transparency.html): Optimal transparency in a graphon beauty contest. Optimal targeting parallels the key-player problem of Ballester et al. (2006).
 
 ## Version history
 
