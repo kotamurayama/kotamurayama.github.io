@@ -1,4 +1,4 @@
-// Basic consent mode. Do not load any Google tags before the visitor opts in.
+// Analytics is off by default. Only the footer control opens the settings.
 (() => {
   'use strict';
   const measurementId = 'G-B30T0V888T';
@@ -12,18 +12,6 @@
   settings.setAttribute('aria-haspopup', 'dialog');
   footer.prepend(settings);
 
-  const prompt = document.createElement('aside');
-  prompt.className = 'km-choice';
-  prompt.setAttribute('aria-label', 'Optional analytics');
-  prompt.hidden = true;
-  prompt.innerHTML = `
-    <span>Allow Google Analytics cookies to count visits and paper clicks?
-      <button type="button" class="km-details" aria-haspopup="dialog">Privacy</button>
-    </span>
-    <div class="km-actions">
-      <button type="button" data-choice="no">Decline</button>
-      <button type="button" data-choice="yes">Allow</button>
-    </div>`;
   const dialog = document.createElement('dialog');
   dialog.className = 'km-policy';
   dialog.setAttribute('aria-labelledby', 'km-privacy-title');
@@ -43,7 +31,7 @@
       <button type="button" data-choice="yes">Allow</button>
       <button type="button" class="km-close">Close</button>
     </div>`;
-  document.body.append(prompt, dialog);
+  document.body.append(dialog);
 
   function readChoice() {
     try {
@@ -100,7 +88,6 @@
 
   function apply(next) {
     choice = next;
-    prompt.hidden = !!choice;
     if (choice === 'yes') start();
     else if (loaded || choice === 'no') stop();
   }
@@ -111,19 +98,16 @@
     dialog.showModal();
   }
   settings.addEventListener('click', openSettings);
-  prompt.querySelector('.km-details').addEventListener('click', openSettings);
   dialog.querySelector('.km-close').addEventListener('click', () => dialog.close());
-  for (const container of [prompt, dialog]) {
-    for (const button of container.querySelectorAll('[data-choice]')) {
-      button.addEventListener('click', () => {
-        const next = button.dataset.choice;
-        try {
-          localStorage.setItem(key, JSON.stringify({choice: next, expires: Date.now() + lifetime * 1000}));
-        } catch { /* This visit only. */ }
-        if (dialog.open) dialog.close();
-        apply(next);
-      });
-    }
+  for (const button of dialog.querySelectorAll('[data-choice]')) {
+    button.addEventListener('click', () => {
+      const next = button.dataset.choice;
+      try {
+        localStorage.setItem(key, JSON.stringify({choice: next, expires: Date.now() + lifetime * 1000}));
+      } catch { /* This visit only. */ }
+      if (dialog.open) dialog.close();
+      apply(next);
+    });
   }
   window.addEventListener('storage', e => {
     if (e.key === key || e.key === null) apply(readChoice());
